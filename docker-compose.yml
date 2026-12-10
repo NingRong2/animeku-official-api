@@ -1,0 +1,14 @@
+services:
+  animeku-official-api:
+    build: .
+    container_name: animeku-official-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8083:8083"
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.25"
